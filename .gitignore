@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+viral-ai-data/
+.DS_Store

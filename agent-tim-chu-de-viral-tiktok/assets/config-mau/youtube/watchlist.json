@@ -1,0 +1,59 @@
+{
+  "_huong_dan": "Mỗi nhóm có handles là @tên kênh YouTube (không cần dấu @) hoặc mã kênh bắt đầu bằng UC. kind: brand = hãng; creator = nhà sáng tạo quốc tế; vn = nhà sáng tạo Việt. filter: keyword = chỉ lấy video có từ khoá AI trong tiêu đề; none cũng vẫn bị lọc khi strict_ai = true. Danh sách dưới đây là MẪU để thử, hãy thay bằng kênh bạn muốn học chủ đề.",
+  "groups": [
+    {
+      "name": "Hãng AI",
+      "kind": "brand",
+      "filter": "keyword",
+      "lang": "en",
+      "handles": [
+        "Anthropic",
+        "OpenAI",
+        "GoogleDeepMind",
+        "Google"
+      ]
+    },
+    {
+      "name": "Nhà sáng tạo AI quốc tế",
+      "kind": "creator",
+      "filter": "keyword",
+      "lang": "en",
+      "handles": [
+        "mreflow",
+        "aiexplained-official",
+        "TheAIGRID",
+        "matthew_berman",
+        "WesRoth",
+        "AllAboutAI",
+        "aiadvantage",
+        "NetworkChuck",
+        "NateBJones",
+        "GregIsenberg",
+        "jeffsu",
+        "nateherk",
+        "LiamOttley",
+        "danmartell",
+        "atmoio",
+        "iamAImaster",
+        "MeticsMedia",
+        "KevinStratvert",
+        "ImanGadzhi",
+        "parkerprompts",
+        "nicksaraev"
+      ]
+    },
+    {
+      "name": "Kênh Việt chuyên AI",
+      "kind": "vn",
+      "filter": "keyword",
+      "lang": "vi",
+      "handles": [
+        "nhat-anh-ai",
+        "hieuanca",
+        "HuyDao",
+        "dunglailaptrinh",
+        "phandonggiang"
+      ]
+    }
+  ]
+}
