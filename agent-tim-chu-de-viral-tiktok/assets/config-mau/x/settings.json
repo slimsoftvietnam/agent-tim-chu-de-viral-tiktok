@@ -5,7 +5,7 @@
   "_strict_ai_ghi_chu": "true = mọi bài, kể cả của tài khoản thuộc nhóm không lọc (filter = none), đều phải chứa từ khoá AI mới được đưa vào danh sách ứng viên. Bài chỉ bàn chuyện chung (toán, nghề nghiệp, xe điện…) bị loại. Đổi thành false để quay về cách cũ.",
   "strict_ai": true,
   "_max_out_ghi_chu": "Số bài ứng viên đưa sang bước phân tích, chia 3 rổ: own = bài của tài khoản trong danh sách; amplified = bài người khác được họ repost/quote; discovery = bài tìm qua tìm kiếm.",
-  "max_out_own": 25,
+  "max_out_own": 40,
   "max_out_amplified": 12,
   "max_out_discovery": 18,
   "max_picks": 12,

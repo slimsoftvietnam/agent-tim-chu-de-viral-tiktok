@@ -4,8 +4,8 @@
   "_strict_ai_ghi_chu": "true = mọi video, kể cả của kênh thuộc nhóm không lọc, đều phải có từ khoá AI trong TIÊU ĐỀ hoặc hashtag mới được đưa vào.",
   "strict_ai": true,
   "max_out": {
-    "brand": 8,
-    "creator": 20,
+    "brand": 10,
+    "creator": 32,
     "vn": 14
   },
   "max_picks": 12,

@@ -305,6 +305,31 @@
     "woj_zaremba",
     "Yuhu_ai_"
    ]
+  },
+  {
+   "name": "AI văn phòng và học tập",
+   "kind": "koc",
+   "filter": "keyword",
+   "handles": [
+    "mtholfsen"
+   ]
+  },
+  {
+   "name": "Công cụ AI cho công việc và sáng tạo",
+   "kind": "hang",
+   "filter": "keyword",
+   "handles": [
+    "canva",
+    "DeepLcom",
+    "otter_ai",
+    "Superhuman"
+   ]
   }
- ]
+ ],
+ "_source_review": {
+  "date": "2026-11-25",
+  "goal": "Mở phễu rộng: văn phòng, học tập, sáng tạo, đời sống, hiểu AI, nghề nghiệp, tin mới.",
+  "details": "references/mo-rong-nguon.md",
+  "new_source_role": "Nguồn lấy chủ đề; chưa chứng nhận là kênh mẫu đạt đủ 5 điều kiện."
+ }
 }

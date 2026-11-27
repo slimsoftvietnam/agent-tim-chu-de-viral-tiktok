@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "database_url": "",
+  "data_source_id": "",
+  "view_id": "",
+  "date_property": "Ngày báo cáo",
+  "group_property": "Nhóm ngày",
+  "dedupe_property": "Khóa nhập",
+  "title_export_mode": "verbatim",
+  "automatic_export": {
+    "enabled": false,
+    "automation_id": "",
+    "schedule_local": "",
+    "timezone": ""
+  }
+}

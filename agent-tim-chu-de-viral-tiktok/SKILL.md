@@ -1,7 +1,8 @@
 ---
 name: agent-tim-chu-de-viral-tiktok
 description: Săn nội dung AI đang viral trên X, TikTok và YouTube (YouTube để lấy chủ đề) rồi biến thành ý tưởng video cho từng kênh TikTok của người dùng, kèm báo cáo HTML. Tự hướng dẫn cài đặt lần đầu, lập hồ sơ kênh, chọn kênh mẫu để học theo. Dùng skill này mỗi khi người dùng nói "quét viral", "viral AI hôm nay", "ý tưởng video hôm nay", "hôm nay làm video gì", "tìm bài hot trên X", "tìm video TikTok viral", "tìm kênh để học theo", "thêm kênh", "bỏ kênh", "kiểm tra kênh này", "cài agent-tim-chu-de-viral-tiktok", "cài viral-ai", "tìm chủ đề viral", "báo cáo tổng hợp", "hướng dẫn dùng agent-tim-chu-de-viral-tiktok", hoặc hỏi nên làm nội dung AI gì cho kênh của họ, kể cả khi không nhắc tên skill.
-compatibility: Cần chạy được Python 3.10 trở lên (chỉ dùng thư viện chuẩn) và truy cập mạng tới api.fxtwitter.com, www.tiktok.com, www.youtube.com, hn.algolia.com. Chạy tốt trong Claude Code và Cowork trên máy người dùng.
+metadata:
+  compatibility: Cần Python 3.10 trở lên (thư viện chuẩn) và mạng tới api.fxtwitter.com, www.tiktok.com, www.youtube.com, hn.algolia.com. Dùng với agent có quyền chạy lệnh; Notion và lịch chạy cần công cụ tương ứng.
 ---
 
 # Viral AI: từ nội dung đang viral đến ý tưởng video cho từng kênh
@@ -61,6 +62,8 @@ Nếu người dùng yêu cầu một việc cụ thể (thêm kênh, kiểm kê
 5. **Không đề xuất đăng lại nguyên video hay hình của người khác.** Luôn là trích ngắn kèm lời bình, hoặc tự làm lại.
 6. **Không vượt lớp chống bot, không dùng API nội bộ của nền tảng.** Nguồn miễn phí thiếu dữ liệu thì nói rõ giới hạn.
 7. **Không tự nhập key hay token.** Người dùng tự đặt biến môi trường theo `references/nguon-du-phong.md`.
+8. **Giữ nguyên tiêu đề giữa các nơi xuất.** Viết `title_vi` ngắn, có điểm tò mò hoặc lợi ích cụ thể, đúng nội dung nguồn. Ví dụ: `⭐ Biến Claude Artifact thành app máy tính`. HTML, bảng trả lời và Notion dùng nguyên văn cùng tiêu đề, giữ cả ⭐/⏳; không diễn giải lại lúc xuất.
+9. **Đọc đúng thước đo.** X dùng mức vượt nền tương tác có trọng số (hoặc cơ sở thay thế ghi trong ứng viên), TikTok/YouTube dùng lượt xem. `views_per_hour` là trung bình từ lúc đăng; chỉ dùng số tăng giữa hai lần đo khi có `views_per_hour_recent`. Số thiếu để thiếu, không thay bằng 0.
 
 ## Quy trình quét
 
@@ -94,6 +97,8 @@ Làm đúng ba vòng trong `kenh.md`:
 1. **Loại** theo điều kiện chung, và loại bài `picked_before` trừ khi có diễn biến mới. **Gộp** các bài cùng một sự kiện, lấy bài điểm cao nhất làm đại diện.
 2. **Giao cho kênh** bằng câu hỏi kiểm tra của từng kênh. Một nguồn chỉ giao cho một kênh. Hai kênh chỉ cùng nhận một sự kiện khi góc kể khác hẳn, và phải ghi rõ ở `vn_angle`.
 3. **Xếp vai** `chac-thang`, `di-truoc`, `bat-tin`.
+
+Đọc định hướng trong `kenh.md` trước khi bó hẹp theo nghề của khán giả. Nếu người dùng muốn mở phễu rộng, dùng nghề để chọn ví dụ và góc kể; xem [rà nguồn và mở phễu](references/mo-rong-nguon.md). Một bài có ID mới nhưng cùng sự kiện cũ chưa phải ý mới. Giữ điều kiện `theo-doi` khi tín hiệu hoặc nội dung gốc chưa đủ; không ép đủ số.
 
 Số ý tưởng mỗi kênh lấy từ dòng "Số ý tưởng mỗi kênh mỗi lần quét" trong `kenh.md` (mặc định 3). Đây là số chủ đề **cuối cùng** của báo cáo tổng hợp (bước 7b). Ở từng nền tảng bạn được giữ tối đa chừng ấy ý mỗi kênh để báo cáo tổng hợp có chỗ chọn; mỗi ý nằm trong báo cáo của nền tảng chứa nguồn.
 
@@ -165,7 +170,7 @@ Báo cáo ở `reports/<nt>/<ngày>.html`, có nút lọc theo kênh. Nếu có 
 
 ### Bước 7b. Báo cáo tổng hợp (bản thứ 4)
 
-Sau khi ba báo cáo nền tảng đã xuất, chọn **đúng số chủ đề cuối cùng** (mặc định 3) cho từng kênh trong số các ý của cả ba nền tảng, ghi vào `data/tong-hop/<ngày>.json`, rồi chạy `viral.py tonghop`.
+Sau khi ba báo cáo nền tảng đã xuất, chọn **tối đa số chủ đề trong hồ sơ** (mặc định 3) cho từng kênh trong số các ý của cả ba nền tảng, ghi vào `data/tong-hop/<ngày>.json`, rồi chạy `viral.py tonghop`. Thiếu ứng viên đạt chuẩn thì để thiếu và nói rõ.
 
 ```json
 {"date": "YYYY-MM-DD", "headline": "1–2 câu",
@@ -177,6 +182,10 @@ Sau khi ba báo cáo nền tảng đã xuất, chọn **đúng số chủ đề 
 Cách chọn: ưu tiên ý `lam-ngay`, rồi ý có số liệu mạnh và hợp công thức đã thắng của kênh; cố gắng đủ ba vai (`chac-thang`, `di-truoc`, `bat-tin`) và trộn nền tảng; không chọn hai ý cùng một sự kiện. Mỗi ý phải có sẵn trong `analysis.json` của nền tảng (báo cáo tổng hợp lấy tiêu đề, hook và số liệu từ đó). Kết quả: `reports/tong-hop/<ngày>.html`, chỉ gồm các chủ đề của từng kênh, không chú thích dài.
 
 Kết quả cuối cùng của mỗi lần chạy là **4 báo cáo**: `x`, `tiktok`, `youtube` và `tong-hop`.
+
+### Lưu Notion và chạy định kỳ (khi người dùng yêu cầu)
+
+Đọc [Notion và lịch chạy](references/notion-va-lich.md). Hoàn tất bốn HTML rồi dùng `viral.py notion-payload --date YYYY-MM-DD` để chuẩn bị các dòng từ đúng lựa chọn tổng hợp. Lệnh chỉ tạo file cục bộ; agent dùng công cụ Notion đã kết nối để ghi, chống trùng và đọc lại kiểm chứng. Giữ một ý/kênh/ngày một dòng, cùng `title_vi`, nội dung đầy đủ và nhóm theo ngày. Dùng bảng và lịch người dùng đã chọn; không tạo bản sao khi chạy lại.
 
 ### Bước 8. Trả lời người dùng
 
@@ -203,9 +212,10 @@ Khi người dùng chọn một ý tưởng và muốn kịch bản đầy đủ
 | Thêm kênh YouTube để lấy chủ đề | Đọc `references/youtube.md`, thêm @tên vào `config/youtube/watchlist.json`, chạy thử `viral.py collect youtube --limit-accounts 3` |
 | Bỏ một kênh | Xoá khỏi `watchlist.json` và ghi vào dòng "Kênh đã loại" trong `kenh.md` để lần sau không thêm lại |
 | Đổi số ý tưởng, đổi khán giả, thêm kênh của họ | Sửa `config/kenh.md` |
-| Rà lại cả danh sách (nên làm mỗi 2–4 tuần) | `viral.py audit all`, kết quả ở `reports/kenh-nen-theo-doi.html` |
+| Rà lại cả danh sách (nên làm mỗi 2–4 tuần) | Đọc `references/mo-rong-nguon.md`, chạy `viral.py audit all`; kết quả ở `reports/kenh-nen-theo-doi.html` |
 | Dữ liệu đầy đủ hơn, có lượt thích và chia sẻ TikTok | Đọc `references/nguon-du-phong.md` |
-| Tự chạy mỗi sáng | Nếu có công cụ đặt lịch thì tạo lịch gọi skill này với câu "quét viral AI hôm nay"; nếu không, nói rõ là môi trường này chưa đặt lịch được |
+| Lưu vào Notion, nhóm theo ngày | Đọc `references/notion-va-lich.md`, dùng bảng hiện có và xuất nguyên tiêu đề cùng nội dung đầy đủ |
+| Tự chạy mỗi sáng | Đọc `references/notion-va-lich.md`; dùng công cụ đặt lịch hiện có, giờ/múi giờ người dùng chọn và đích Notion đã lưu |
 | Hiểu điểm số tính thế nào | `references/dinh-nghia-viral.md` |
 
 Khi sửa `watchlist.json` hay `kenh.md`, nói lại cho người dùng đã đổi gì bằng một câu.

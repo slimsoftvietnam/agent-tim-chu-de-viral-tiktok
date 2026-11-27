@@ -7,7 +7,7 @@
       "filter": "keyword",
       "lang": "en",
       "handles": [
-        "Anthropic",
+        "anthropic-ai",
         "OpenAI",
         "GoogleDeepMind",
         "Google"
@@ -54,6 +54,56 @@
         "dunglailaptrinh",
         "phandonggiang"
       ]
+    },
+    {
+      "name": "AI văn phòng, học tập và nghề nghiệp",
+      "kind": "creator",
+      "filter": "keyword",
+      "lang": "en",
+      "handles": [
+        "LeilaGharani",
+        "MikeTholfsen",
+        "TeachersTech",
+        "TinaHuang1"
+      ]
+    },
+    {
+      "name": "AI sáng tạo hình ảnh, video và thiết kế",
+      "kind": "creator",
+      "filter": "keyword",
+      "lang": "en",
+      "handles": [
+        "curiousrefuge",
+        "teamrondi"
+      ]
+    },
+    {
+      "name": "Giải thích AI và công nghệ cho số đông",
+      "kind": "creator",
+      "filter": "keyword",
+      "lang": "en",
+      "handles": [
+        "AIForHumansShow",
+        "TwoMinutePapers",
+        "CleoAbram"
+      ]
+    },
+    {
+      "name": "Công cụ AI làm việc và thiết kế",
+      "kind": "brand",
+      "filter": "keyword",
+      "lang": "en",
+      "handles": [
+        "canva",
+        "Notion",
+        "claude"
+      ]
     }
-  ]
+  ],
+  "_source_review": {
+    "date": "2026-11-25",
+    "goal": "Mở phễu rộng: văn phòng, học tập, sáng tạo, đời sống, hiểu AI, nghề nghiệp, tin mới.",
+    "details": "references/mo-rong-nguon.md",
+    "new_source_role": "Nguồn lấy chủ đề; chưa chứng nhận là kênh mẫu đạt đủ 5 điều kiện."
+  }
 }

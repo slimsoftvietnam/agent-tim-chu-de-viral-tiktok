@@ -5,7 +5,7 @@
   "_strict_ai_ghi_chu": "true = mọi bài, kể cả của tài khoản thuộc nhóm không lọc (filter = none), đều phải chứa từ khoá AI mới được đưa vào danh sách ứng viên. Bài chỉ bàn chuyện chung (toán, nghề nghiệp, xe điện…) bị loại. Đổi thành false để quay về cách cũ.",
   "strict_ai": true,
   "_max_out_ghi_chu": "Số video ứng viên đưa sang bước phân tích, chia rổ theo loại tài khoản: brand = hãng AI; creator = nhà sáng tạo, báo chí quốc tế; vn = nhà sáng tạo Việt; discovery = tìm qua nguồn cần token.",
-  "max_out": {"brand": 12, "creator": 22, "vn": 14, "discovery": 12},
+  "max_out": {"brand": 12, "creator": 32, "vn": 20, "discovery": 12},
   "max_picks": 12,
 
   "min_views": 20000,

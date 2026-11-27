@@ -11,6 +11,7 @@
     python viral.py render x
     python viral.py check tiktok handle1 handle2           (kiểm nhanh kênh trước khi thêm vào danh sách)
     python viral.py audit all                              (kiểm định cả danh sách, mỗi 2–4 tuần)
+    python viral.py notion-payload --date YYYY-MM-DD        (chuẩn bị dòng Notion, chưa ghi lên mạng)
 
 Thư mục làm việc (config/, data/, reports/) nằm ngoài skill. Thêm --home THƯ_MỤC vào bất kỳ lệnh nào để chỉ định.
 
@@ -66,6 +67,9 @@ def main() -> int:
     t = sub.add_parser("tonghop", help="Báo cáo tổng hợp: chủ đề nên làm cho từng kênh (đọc data/tong-hop/<ngày>.json)")
     t.add_argument("--date", default="", help="Ngày YYYY-MM-DD (mặc định: file mới nhất)")
 
+    n = sub.add_parser("notion-payload", help="Chuẩn bị các dòng Notion từ bốn báo cáo đã hoàn tất; chưa ghi lên Notion")
+    n.add_argument("--date", default="", help="Ngày YYYY-MM-DD (mặc định: báo cáo tổng hợp mới nhất)")
+
     k = sub.add_parser("check", help="Kiểm nhanh vài kênh TikTok theo tiêu chí kênh mẫu")
     k.add_argument("platform", choices=["tiktok"])
     k.add_argument("handles", nargs="+", help="Tên kênh hoặc link kênh")
@@ -82,6 +86,9 @@ def main() -> int:
     if args.cmd == "tonghop":
         from core import summary
         return summary.render(args.date)
+    if args.cmd == "notion-payload":
+        from core import notion
+        return notion.prepare(args.date)
     if args.cmd == "check":
         from platforms.tiktok.check import check
         return check(args.handles)

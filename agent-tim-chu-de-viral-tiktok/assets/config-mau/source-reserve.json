@@ -1,0 +1,96 @@
+{
+  "reviewed_on": "2026-11-25",
+  "note": "Nguồn dự bị để xem xét lại, không phải kết luận chất lượng tác giả. Không quét hằng ngày; chỉ khôi phục khi có tín hiệu mới và người dùng yêu cầu.",
+  "accounts": [
+    {
+      "platform": "tiktok",
+      "handle": "theprimeagen",
+      "reason": "bài mới nhất cách đây 32.6 ngày, không có bài trúng đều"
+    },
+    {
+      "platform": "tiktok",
+      "handle": "neildegrassetyson",
+      "reason": "chỉ 11% bài trong 21.5 ngày gần đây nói về AI, không bài nào trúng"
+    },
+    {
+      "platform": "tiktok",
+      "handle": "nvidiageforce",
+      "reason": "chỉ 0% bài trong 5.4 ngày gần đây nói về AI, không bài nào trúng"
+    },
+    {
+      "platform": "tiktok",
+      "handle": "tomsguide",
+      "reason": "chỉ 0% bài trong 8.5 ngày gần đây nói về AI, không bài nào trúng"
+    },
+    {
+      "platform": "tiktok",
+      "handle": "forbes",
+      "reason": "chỉ 0% bài trong 8.5 ngày gần đây nói về AI, không bài nào trúng"
+    },
+    {
+      "platform": "tiktok",
+      "handle": "newscientist",
+      "reason": "chỉ 0% bài trong 5.4 ngày gần đây nói về AI, không bài nào trúng"
+    },
+    {
+      "platform": "x",
+      "handle": "AIForHumansShow",
+      "reason": "bài mới nhất cách đây 123.6 ngày"
+    },
+    {
+      "platform": "x",
+      "handle": "NotionHQ",
+      "reason": "chỉ 0% bài trong 4.2 ngày gần đây nói về AI, không bài nào trúng"
+    },
+    {
+      "platform": "x",
+      "handle": "leilagharani",
+      "reason": "bài mới nhất cách đây 515.8 ngày"
+    },
+    {
+      "platform": "tiktok",
+      "handle": "cleoabram",
+      "reason": "1/1 bài về AI trong 16.5 ngày đạt ngưỡng"
+    },
+    {
+      "platform": "tiktok",
+      "handle": "hao_excel",
+      "reason": "đăng thưa (bài mới nhất 49.4 ngày trước) nhưng 2/3 bài về AI đều trúng"
+    },
+    {
+      "platform": "tiktok",
+      "handle": "mtholfsen",
+      "reason": "đăng thưa (bài mới nhất 54.2 ngày trước) nhưng 2/9 bài về AI đều trúng"
+    },
+    {
+      "platform": "tiktok",
+      "handle": "aiforhumansshow",
+      "reason": "bài mới nhất cách đây 39.0 ngày, không có bài trúng đều"
+    },
+    {
+      "platform": "tiktok",
+      "handle": "tinhte.vn",
+      "reason": "chỉ 10% bài trong 25.7 ngày gần đây nói về AI, không bài nào trúng"
+    },
+    {
+      "platform": "tiktok",
+      "handle": "canva",
+      "reason": "chỉ 0% bài trong 34.6 ngày gần đây nói về AI, không bài nào trúng"
+    },
+    {
+      "platform": "youtube",
+      "handle": "DeepLcom",
+      "reason": "bài mới nhất cách đây 33.3 ngày, không có bài trúng đều"
+    },
+    {
+      "platform": "youtube",
+      "handle": "Otterai",
+      "reason": "3 bài về AI trong 411.5 ngày, chưa bài nào đạt ngưỡng"
+    },
+    {
+      "platform": "youtube",
+      "handle": "Taion-aiworker",
+      "reason": "0/12 bài về AI trong 162.6 ngày đạt ngưỡng"
+    }
+  ]
+}

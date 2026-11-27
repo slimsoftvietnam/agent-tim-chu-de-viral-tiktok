@@ -31,7 +31,7 @@ Lệnh in số follower, mức thường (lượt xem trung vị), và 3 video n
 - **Vai**: đoán từ caption (kể việc mình làm, giải nghĩa khái niệm, hay nói về quyết định), rồi xác nhận lại với người dùng trong một câu.
 - **Câu hỏi kiểm tra**: một câu có/không rút từ khán giả và vai. Ví dụ với kênh dạy thao tác cho người đi làm: "Người xem có làm theo được trong 10–15 phút, không cần biết code không?"
 
-Khi người dùng có nhiều kênh cùng khán giả, phải tách vai cho chúng (ví dụ một kênh "làm thế nào", một kênh "là gì và vì sao"), nếu không hai kênh sẽ nhận cùng ý tưởng. Nói rõ cách bạn tách và hỏi họ có đồng ý không.
+Khi người dùng có nhiều kênh, chọn góc kể và ví dụ riêng để tránh lặp ý. Không mặc định phải chia ngách cứng: nếu người dùng muốn mở phễu, giữ chủ đề rộng và dùng khán giả làm điểm tựa cho góc kể. Chỉ hỏi thêm khi định hướng thật sự chưa rõ, không hỏi lại điều đã thống nhất.
 
 Ghi kết quả vào `config/kenh.md`, thay hết các chỗ CHƯA ĐIỀN. Mỗi kênh một tiêu đề đúng dạng:
 

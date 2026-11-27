@@ -5,6 +5,12 @@ Chỗ nào còn để trống chưa điền thì skill sẽ hỏi bạn rồi đ
 
 Số ý tưởng mỗi kênh mỗi lần quét: 3
 
+Số trên là mức tối đa cuối cùng cho mỗi kênh, có thể đổi theo yêu cầu (ví dụ 7). Không bịa để đủ số.
+
+Định hướng chủ đề: điền theo người dùng. Nếu giai đoạn đầu cần mở phễu rộng, khán giả giúp chọn ví dụ và góc kể, không phải ngách cứng; xem `references/mo-rong-nguon.md` trong skill. Khi chọn 7 ý, cố gắng phủ ít nhất 4 mảng và tối đa 2 ý code/agent chuyên sâu nếu có đủ nguồn tốt. Đây là mục tiêu đa dạng của chế độ mở phễu, không phải lý do chèn ý yếu.
+
+Quy cách tiêu đề: ngắn, dễ nhớ, có điểm tò mò hoặc lợi ích đúng nguồn. Dùng nguyên văn `title_vi` trên HTML và Notion, giữ dấu ⭐ cho ý làm ngay và ⏳ cho ý theo dõi khi đã dùng.
+
 ## Kênh của tôi
 
 Mỗi kênh một mục. Tên trong ngoặc `...` là tên ngắn sẽ hiện trên báo cáo. Có thể có 1 đến 5 kênh.
