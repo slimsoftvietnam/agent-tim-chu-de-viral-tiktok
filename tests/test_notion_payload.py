@@ -68,6 +68,42 @@ class NotionPayloadTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Tiêu đề"):
             build_payload(self.root, self.day)
 
+    def test_reddit_export_preserves_upvotes_without_inventing_views(self):
+        self.write(f"data/reddit/{self.day}/candidates.json", {
+            "meta": {"date": self.day}, "posts": [{
+                "id": "a", "author": "r/ClaudeAI", "url": "https://www.reddit.com/r/ClaudeAI/comments/a/",
+                "views": None, "upvotes": 800, "comments": 120, "outlier_ratio": 4,
+                "outlier_basis": "điểm upvote so với bài nổi thường của subreddit"
+            }]
+        })
+        self.write(f"data/reddit/{self.day}/analysis.json", {"date": self.day, "picks": [self.pick]})
+        self.text(f"reports/reddit/{self.day}.html", "<h1>⭐ Giữ tiêu đề &amp; dấu sao</h1>")
+        self.summary["channels"][0]["topics"] = [{"platform": "reddit", "id": "a"}]
+        self.save_summary()
+
+        page = build_payload(self.root, self.day)["pages"][0]
+        self.assertEqual(page["properties"]["Ý tưởng"], self.title)
+        self.assertEqual(page["properties"]["Nền tảng"], "Reddit")
+        self.assertIsNone(page["properties"]["Lượt xem nguồn"])
+        self.assertEqual(page["properties"]["Vượt nền (lần)"], 4)
+        self.assertTrue(page["properties"]["Khóa nhập"].endswith("|reddit|a"))
+        self.assertIn("800 điểm upvote, 120 bình luận", page["content"])
+        self.assertIn("Câu mở riêng", page["content"])
+
+    def test_unfinished_optional_reddit_does_not_block_core_export(self):
+        self.write(f"data/reddit/{self.day}/candidates.json", {"meta": {"date": self.day}, "posts": []})
+        pages = build_payload(self.root, self.day)["pages"]
+        self.assertEqual(len(pages), 1)
+        self.assertEqual(pages[0]["properties"]["Nền tảng"], "X")
+
+    def test_rejects_selected_reddit_without_completed_report(self):
+        self.write(f"data/reddit/{self.day}/candidates.json", {"meta": {"date": self.day}, "posts": []})
+        self.write(f"data/reddit/{self.day}/analysis.json", {"date": self.day, "picks": []})
+        self.summary["channels"][0]["topics"] = [{"platform": "reddit", "id": "a"}]
+        self.save_summary()
+        with self.assertRaisesRegex(ValueError, "chưa có đủ dữ liệu"):
+            build_payload(self.root, self.day)
+
     def test_rejects_duplicate_source(self):
         self.summary["channels"][0]["topics"] *= 2
         self.save_summary()

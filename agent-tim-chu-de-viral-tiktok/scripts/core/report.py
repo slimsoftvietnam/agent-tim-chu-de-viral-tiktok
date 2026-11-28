@@ -276,7 +276,7 @@ def render_card(rank: int, pk: dict, p: dict, D) -> str:
           <span class="pill t-{e(p['tier'])}">{e(TIER.get(p['tier'], p['tier']))}</span>
         </div>
         <h3><a href="{e(p['url'])}" target="_blank" rel="noopener">{e(pk.get('title_vi', ''))} ↗</a></h3>
-        <p class="byline">@{e(p['author'])} · {age(p['age_hours'])}</p>
+        <p class="byline">{e(getattr(D, 'AUTHOR_PREFIX', '@'))}{e(p['author'])} · {age(p['age_hours'])}</p>
       </div>
     </div>
     <div class="card-body">
@@ -349,13 +349,16 @@ def render(platform: str, D, date: str = "") -> int:
     ch_buttons = "".join(f'<button type="button" data-channel="{e(c)}" aria-pressed="false">{e(c)}</button>' for c in channels)
     qlabel, qfn = D.QUICK_COL
     N = D.NOUN
+    # Số chính của nền tảng (mặc định lượt xem) và tiền tố tên nguồn (mặc định @). Reddit dùng điểm upvote và r/tên.
+    pkey, plabel, _ = getattr(D, "PRIMARY", ("views", "Xem", "lượt xem"))
+    AP = e(getattr(D, "AUTHOR_PREFIX", "@"))
 
     quick = "".join(
         f'<tr><td class="num">{i:02d}</td>'
-        f'<td><a href="#p{i}"><b>{e(pk.get("title_vi", ""))}</b></a> <a class="ext" href="{e(p["url"])}" target="_blank" rel="noopener" title="Mở bài gốc">↗</a><br><span class="muted">@{e(p["author"])}</span></td>'
+        f'<td><a href="#p{i}"><b>{e(pk.get("title_vi", ""))}</b></a> <a class="ext" href="{e(p["url"])}" target="_blank" rel="noopener" title="Mở bài gốc">↗</a><br><span class="muted">{AP}{e(p["author"])}</span></td>'
         f'<td>{e(pk.get("channel", ""))}</td>'
         f'<td><span class="prio p-{e(pk.get("priority", ""))}">{e(PRIORITY.get(pk.get("priority"), ""))}</span></td>'
-        f'<td class="r num">{short(p["views"])}</td>'
+        f'<td class="r num">{short(p.get(pkey))}</td>'
         f'<td class="r num">{times(p["outlier_ratio"]) if p["baseline_posts"] else "–"}</td></tr>'
         for i, (pk, p) in enumerate(picks, 1))
 
@@ -364,14 +367,14 @@ def render(platform: str, D, date: str = "") -> int:
         posts_t = [by_id[str(i)] for i in t.get("post_ids", []) if str(i) in by_id]
         first = posts_t[0]["url"] if posts_t else ""
         title = (f'<a href="{e(first)}" target="_blank" rel="noopener">{e(t.get("name", ""))} ↗</a>' if first else e(t.get("name", "")))
-        refs = "".join(f'<a href="{e(x["url"])}" target="_blank" rel="noopener">@{e(x["author"])} ↗</a>' for x in posts_t)
+        refs = "".join(f'<a href="{e(x["url"])}" target="_blank" rel="noopener">{AP}{e(x["author"])} ↗</a>' for x in posts_t)
         themes += f'<div class="theme"><b>{title}</b><p>{e(t.get("summary", ""))}</p><div class="refs">{refs}</div></div>'
 
     skipped = {str(s["id"]): s.get("reason", "") for s in an.get("skipped", [])}
     rest_rows = "".join(
-        f'<tr><td><a href="{e(p["url"])}" target="_blank" rel="noopener">@{e(p["author"])}</a></td>'
+        f'<tr><td><a href="{e(p["url"])}" target="_blank" rel="noopener">{AP}{e(p["author"])}</a></td>'
         f'<td>{e(re.sub(chr(10), " ", p["text"])[:110])}…</td><td><span class="pill t-{e(p["tier"])}">{e(TIER[p["tier"]])}</span></td>'
-        f'<td class="r num">{short(p["views"])}</td>'
+        f'<td class="r num">{short(p.get(pkey))}</td>'
         f'<td class="muted">{e(skipped.get(p["id"], "Không chọn"))}</td></tr>'
         for p in cand["posts"] if p["id"] not in rank_of)
 
@@ -406,7 +409,7 @@ def render(platform: str, D, date: str = "") -> int:
   <section class="section">
     <h2>{len(picks)} {N} nên làm</h2>
     <div class="tablebox"><table>
-      <thead><tr><th>#</th><th>Ý tưởng</th><th>Kênh</th><th>Ưu tiên</th><th class="r">Xem</th><th class="r">So mức thường</th></tr></thead>
+      <thead><tr><th>#</th><th>Ý tưởng</th><th>Kênh</th><th>Ưu tiên</th><th class="r">{e(plabel)}</th><th class="r">So mức thường</th></tr></thead>
       <tbody>{quick}</tbody>
     </table></div>
   </section>
@@ -429,7 +432,7 @@ def render(platform: str, D, date: str = "") -> int:
     <details>
       <summary>Ứng viên còn lại ({len(cand['posts']) - len(picks)})</summary>
       <div class="inner" style="max-width:none"><div class="tablebox"><table>
-        <thead><tr><th>Tác giả</th><th>Nội dung</th><th>Hạng</th><th class="r">Xem</th><th>Lý do không chọn</th></tr></thead>
+        <thead><tr><th>Tác giả</th><th>Nội dung</th><th>Hạng</th><th class="r">{e(plabel)}</th><th>Lý do không chọn</th></tr></thead>
         <tbody>{rest_rows}</tbody></table></div></div>
     </details>
   </section>

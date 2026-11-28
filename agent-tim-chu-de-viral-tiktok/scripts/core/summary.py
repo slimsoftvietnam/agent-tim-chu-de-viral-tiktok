@@ -1,4 +1,4 @@
-"""Báo cáo tổng hợp: từ các báo cáo X, TikTok, YouTube, chọn ra vài chủ đề nên làm cho từng kênh của người dùng.
+"""Báo cáo tổng hợp: từ các báo cáo X, TikTok, YouTube và Reddit (nếu có), chọn ra vài chủ đề nên làm cho từng kênh của người dùng.
 
 Phần chọn do Claude làm và ghi vào data/tong-hop/<ngày>.json (xem định dạng bên dưới). Máy lấy tiêu đề, hook và số liệu
 từ analysis.json và candidates.json của từng nền tảng theo ID, nên con số không bao giờ do AI "nhớ lại".
@@ -8,7 +8,7 @@ từ analysis.json và candidates.json của từng nền tảng theo ID, nên c
       "headline": "1–2 câu: hôm nay nên làm gì",
       "channels": [
         {"channel": "Tên ngắn đúng như trong kenh.md",
-         "topics": [{"platform": "x | tiktok | youtube", "id": "ID bài trong candidates.json",
+         "topics": [{"platform": "x | tiktok | youtube | reddit", "id": "ID bài trong candidates.json",
                      "why": "Vì sao chọn chủ đề này cho kênh này (1–2 câu)",
                      "note": "Một điều cần kiểm tra trước khi làm (tuỳ chọn, 1 câu)"}]}
       ]
@@ -28,7 +28,10 @@ from .report import CSS, PRIORITY, SLOT, TIER, order_picks
 from .store import ROOT, Store
 from .util import age, num, times
 
-PLATFORM_NAME = {"x": "X", "tiktok": "TikTok", "youtube": "YouTube"}
+PLATFORM_NAME = {"x": "X", "tiktok": "TikTok", "youtube": "YouTube", "reddit": "Reddit"}
+# Số chính và tiền tố tên nguồn theo nền tảng. Reddit không có lượt xem: dùng điểm upvote, và nguồn là r/tên.
+PRIMARY = {"reddit": ("upvotes", "điểm upvote")}
+AUTHOR_PREFIX = {"reddit": ""}
 
 EXTRA_CSS = r"""
 .chan{display:flex;flex-direction:column;gap:14px}
@@ -86,9 +89,13 @@ def render(date: str = "") -> int:
                 continue
             rank, pk, p = hit
             tk = pk.get("tiktok") or {}
-            nums = [(num(p["views"]), "lượt xem")]
+            pkey, plabel = PRIMARY.get(tp["platform"], ("views", "lượt xem"))
+            nums = [(num(p.get(pkey)), plabel)]
+            if tp["platform"] == "reddit":
+                nums.append((num(p.get("comments")), "bình luận"))
             if p.get("baseline_posts") and p.get("outlier_ratio") is not None:
-                nums.append((times(p["outlier_ratio"]), "so với mức thường của kênh"))
+                nums.append((times(p["outlier_ratio"]), "so với bài nổi thường của subreddit" if tp["platform"] == "reddit"
+                             else "so với mức thường của kênh"))
             nums.append((age(p["age_hours"]), "kể từ lúc đăng"))
             nums_html = "".join(f'<div class="m key"><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in nums)
             detail = f'../{tp["platform"]}/{day}.html#p{rank}'
@@ -105,7 +112,7 @@ def render(date: str = "") -> int:
               <span class="pill t-{e(p['tier'])}">{e(TIER.get(p['tier'], p['tier']))}</span>
             </div>
             <h3><a href="{e(p['url'])}" target="_blank" rel="noopener">{e(pk.get('title_vi', ''))} ↗</a></h3>
-            <div class="src">@{e(p['author'])}</div>
+            <div class="src">{AUTHOR_PREFIX.get(tp['platform'], '@')}{e(p['author'])}</div>
           </div>
         </div>
         <p class="why"><b>Vì sao chọn.</b> {e(tp.get('why', ''))}</p>

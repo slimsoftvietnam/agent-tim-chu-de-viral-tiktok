@@ -1,0 +1,69 @@
+{
+  "_huong_dan": "Mỗi nhóm có handles là tên subreddit (không cần r/). kind quyết định rổ và ngưỡng: tin = tin và bàn luận chung về AI; thuc-hanh = cách dùng, công cụ, prompt; sang-tao = ảnh, video bằng AI; doi-song = subreddit về công việc, kinh doanh, công nghệ nói chung. filter: none = lấy mọi bài (subreddit chuyên AI); keyword = chỉ lấy bài có từ khoá AI trong tiêu đề. Danh sách đã được kiểm là còn hoạt động ngày 28/11/2026. Thêm bớt tuỳ ý, rồi chạy thử: viral.py audit reddit --extra <tên>.",
+  "da_loai": [],
+  "groups": [
+    {
+      "name": "Tin và bàn luận chung về AI",
+      "kind": "tin",
+      "filter": "none",
+      "lang": "en",
+      "handles": [
+        "ChatGPT",
+        "OpenAI",
+        "ClaudeAI",
+        "Anthropic",
+        "GeminiAI",
+        "artificial",
+        "ArtificialInteligence",
+        "singularity",
+        "accelerate"
+      ]
+    },
+    {
+      "name": "Thực hành, công cụ, prompt",
+      "kind": "thuc-hanh",
+      "filter": "none",
+      "lang": "en",
+      "handles": [
+        "ChatGPTPro",
+        "ChatGPTPromptGenius",
+        "PromptEngineering",
+        "ClaudeCode",
+        "cursor",
+        "LocalLLaMA",
+        "AI_Agents",
+        "AIAssisted",
+        "n8n",
+        "automation"
+      ]
+    },
+    {
+      "name": "Sáng tạo bằng AI",
+      "kind": "sang-tao",
+      "filter": "none",
+      "lang": "en",
+      "handles": [
+        "aivideo",
+        "midjourney",
+        "StableDiffusion"
+      ]
+    },
+    {
+      "name": "Công việc, kinh doanh, công nghệ (chỉ lấy bài về AI)",
+      "kind": "doi-song",
+      "filter": "keyword",
+      "lang": "en",
+      "handles": [
+        "technology",
+        "Futurology",
+        "cscareerquestions",
+        "productivity",
+        "Entrepreneur",
+        "smallbusiness",
+        "marketing",
+        "startups",
+        "SaaS"
+      ]
+    }
+  ]
+}

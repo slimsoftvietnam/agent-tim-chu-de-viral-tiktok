@@ -11,7 +11,8 @@ from pathlib import Path
 from . import store
 
 PLACEHOLDER = "CHƯA ĐIỀN"
-PLATFORMS = ("x", "tiktok", "youtube")
+PLATFORMS = ("x", "tiktok", "youtube", "reddit")
+OPTIONAL = ("reddit",)   # nguồn bên thứ ba: thiếu thì lần quét trong ngày vẫn được coi là xong
 
 
 def setup(home: str = "") -> int:
@@ -99,7 +100,7 @@ def status() -> int:
             state = "đã có báo cáo" if last["report"] else ("đã thu thập, chưa viết phân tích" if not last["analysis"] else "đã phân tích, chưa xuất báo cáo")
             print(f"{nt}: {n} tài khoản theo dõi; lần quét gần nhất {last['date']} ({state})")
         else:
-            print(f"{nt}: {n} tài khoản theo dõi; chưa quét lần nào")
+            print(f"{nt}: {n} tài khoản theo dõi; chưa quét lần nào" + (" (nền tảng tuỳ chọn)" if nt in OPTIONAL else ""))
     keys = {"TWITTERAPI_IO_KEY": "X dự phòng", "APIFY_TOKEN": "TikTok bổ sung"}
     print("Nguồn dự phòng: " + "; ".join(f"{lab} {'ĐÃ bật' if os.environ.get(k) else 'chưa bật'}" for k, lab in keys.items()))
 
@@ -107,14 +108,17 @@ def status() -> int:
     if not chans or todo:
         step = "THIẾT LẬP HỒ SƠ KÊNH — hỏi người dùng về kênh của họ rồi điền config/kenh.md (xem references/thiet-lap.md)."
     elif not any(lasts.values()):
-        step = "QUÉT LẦN ĐẦU — chạy `viral.py collect x` và `viral.py collect tiktok`."
+        step = "QUÉT LẦN ĐẦU — chạy `viral.py collect` cho x, tiktok, youtube và reddit."
     else:
         pend = [nt for nt, l in lasts.items() if l and l["candidates"] and not l["report"] and l["date"] == today]
         done_today = [nt for nt, l in lasts.items() if l and l["report"] and l["date"] == today]
         if pend:
             step = f"HOÀN TẤT LẦN QUÉT HÔM NAY — viết analysis.json rồi `viral.py render` cho: {', '.join(pend)}."
-        elif len(done_today) == len(PLATFORMS):
+        elif all(nt in done_today for nt in PLATFORMS if nt not in OPTIONAL):
+            extra = [nt for nt in OPTIONAL if nt not in done_today and (root / "config" / nt / "watchlist.json").exists()]
             step = "HÔM NAY ĐÃ QUÉT XONG — mời người dùng chọn ý tưởng để viết kịch bản, hoặc chỉnh danh sách kênh."
+            if extra:
+                step += f" (Nền tảng tuỳ chọn chưa quét hôm nay: {', '.join(extra)}.)"
         else:
             step = "QUÉT HÔM NAY — chạy `viral.py collect` cho nền tảng chưa quét hôm nay."
     print(f"BƯỚC TIẾP THEO: {step}")

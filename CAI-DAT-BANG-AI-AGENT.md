@@ -24,12 +24,12 @@ Với mỗi kênh của họ chạy `viral.py check tiktok <tên kênh>`, rồi 
 
 Làm đúng "Quy trình quét" trong `SKILL.md`:
 
-1. Chạy nền: `viral.py collect x`, `viral.py collect tiktok`, `viral.py collect youtube` (mỗi lệnh 1 đến 10 phút). Báo người dùng một câu là đang quét.
-2. Đọc `config/kenh.md` và ba file `data/<nền tảng>/<ngày>/candidates.json`.
+1. Chạy nền: `viral.py collect x`, `viral.py collect tiktok`, `viral.py collect youtube`, `viral.py collect reddit` (mỗi lệnh 1 đến 10 phút; Reddit là tuỳ chọn, nguồn lỗi thì làm tiếp với ba nền tảng kia). Báo người dùng một câu là đang quét.
+2. Đọc `config/kenh.md` và `data/<nền tảng>/<ngày>/candidates.json` của từng nền tảng quét được.
 3. Chọn ý theo ba vòng trong `kenh.md`. **Bài không nói trực tiếp về AI thì loại** dù qua bộ lọc từ khoá; tin gọi vốn, chính trị, đời tư, lời hứa kiếm tiền nhanh cũng loại. Không bịa, không đoán nội dung video hoặc ảnh chưa xem; chỗ chưa xem ghi vào `risk`.
-4. Ghi `analysis.json` cho từng nền tảng (định dạng trong `SKILL.md`), rồi `viral.py render x`, `render tiktok`, `render youtube`.
+4. Ghi `analysis.json` cho từng nền tảng (định dạng trong `SKILL.md`), rồi `viral.py render x`, `render tiktok`, `render youtube`, `render reddit`.
 5. **Chọn tối đa số ý trong `config/kenh.md` cho mỗi kênh** (mặc định 3; theo yêu cầu có thể là 7 hoặc số khác), ghi `data/tong-hop/<ngày>.json` rồi `viral.py tonghop`. Không bịa cho đủ; bài trùng sự kiện không thành ý mới chỉ vì khác ID. Nếu muốn mở phễu, dùng khán giả để chọn ví dụ và trải chủ đề theo `references/mo-rong-nguon.md`.
-6. Trả lời người dùng: tóm tắt số ý có thể phát triển và còn theo dõi, các chủ đề mỗi kênh (tiêu đề, nguồn, lượt xem, đúng cơ sở vượt nền, điều cần kiểm), link 4 báo cáo và phạm vi thiếu. Dùng nguyên `title_vi` ở HTML, bảng trả lời và Notion, giữ dấu ⭐/⏳; không viết lại tiêu đề lúc xuất.
+6. Trả lời người dùng: tóm tắt số ý có thể phát triển và còn theo dõi, các chủ đề mỗi kênh (tiêu đề, nguồn, lượt xem, đúng cơ sở vượt nền, điều cần kiểm), link các báo cáo (5 bản khi có Reddit) và phạm vi thiếu. Dùng nguyên `title_vi` ở HTML, bảng trả lời và Notion, giữ dấu ⭐/⏳; không viết lại tiêu đề lúc xuất.
 
 ## D. Những thứ người dùng có thể nhờ tiếp
 

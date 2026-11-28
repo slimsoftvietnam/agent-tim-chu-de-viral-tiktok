@@ -1,6 +1,6 @@
 # Agent tìm chủ đề viral cho TikTok
 
-AI Agent (Claude, Codex hoặc môi trường chạy được Python) quét bài và video về AI trên **X, TikTok và YouTube**, lọc ra chủ đề hợp với từng kênh TikTok của bạn, và trả về **4 báo cáo HTML**. Có thể lưu vào Notion và chạy định kỳ khi môi trường có các công cụ tương ứng.
+AI Agent (Claude, Codex hoặc môi trường chạy được Python) quét bài và video về AI trên **X, TikTok, YouTube và Reddit**, lọc ra chủ đề hợp với từng kênh TikTok của bạn, và trả về **5 báo cáo HTML**. Có thể lưu vào Notion và chạy định kỳ khi môi trường có các công cụ tương ứng.
 
 | Báo cáo | Nội dung |
 |---|---|
@@ -8,6 +8,7 @@ AI Agent (Claude, Codex hoặc môi trường chạy được Python) quét bài
 | `reports/x/<ngày>.html` | Bài viral trên X, kèm kịch bản TikTok gợi ý |
 | `reports/tiktok/<ngày>.html` | Video viral trên TikTok (công thức đã thắng của kênh Việt) |
 | `reports/youtube/<ngày>.html` | Video AI đang nổi trên YouTube (nguồn lấy chủ đề) |
+| `reports/reddit/<ngày>.html` | Bài đang được bàn nhiều trong các subreddit về AI (nguồn lấy chủ đề và câu hỏi thật của người dùng; tuỳ chọn) |
 
 Bạn chỉ cần trò chuyện với Claude bằng tiếng Việt. Máy làm phần số (thu thập, chấm điểm), Claude làm phần chữ (chọn, giải thích, viết khung kịch bản).
 
@@ -20,7 +21,7 @@ Cài và dùng skill này cho tôi: https://github.com/slimsoftvietnam/agent-tim
 Làm đúng theo file CAI-DAT-BANG-AI-AGENT.md trong repo. Sau khi cài xong, hỏi tôi về kênh TikTok của tôi rồi quét lần đầu.
 ```
 
-Agent sẽ tự: tải repo, chép skill vào thư mục skill của môi trường đang dùng (`~/.claude/skills/` hoặc `~/.codex/skills/`), chạy `setup`, hỏi bạn 3 câu về kênh, quét X, TikTok, YouTube và xuất 4 báo cáo. Xem chi tiết trong [`CAI-DAT-BANG-AI-AGENT.md`](CAI-DAT-BANG-AI-AGENT.md).
+Agent sẽ tự: tải repo, chép skill vào thư mục skill của môi trường đang dùng (`~/.claude/skills/` hoặc `~/.codex/skills/`), chạy `setup`, hỏi bạn 3 câu về kênh, quét X, TikTok, YouTube, Reddit và xuất 5 báo cáo. Xem chi tiết trong [`CAI-DAT-BANG-AI-AGENT.md`](CAI-DAT-BANG-AI-AGENT.md).
 
 ## Cài thủ công
 
@@ -42,12 +43,13 @@ Máy cần Python 3.10 trở lên. Skill chỉ dùng thư viện chuẩn, không
 | Bạn gõ | Skill làm |
 |---|---|
 | `cài agent-tim-chu-de-viral-tiktok` | Tạo thư mục làm việc, hỏi 3 câu về kênh của bạn, lập hồ sơ kênh |
-| `quét viral AI hôm nay` | Quét 3 nền tảng, xuất 4 báo cáo, chọn số ý theo hồ sơ (mặc định 3, có thể đổi thành 7 hoặc số khác) |
+| `quét viral AI hôm nay` | Quét 4 nền tảng, xuất 5 báo cáo, chọn số ý theo hồ sơ (mặc định 3, có thể đổi thành 7 hoặc số khác) |
 | `mở rộng chủ đề để tạo phễu` | Dùng khán giả để chọn góc kể; trải các mảng công việc, học tập, sáng tạo, đời sống, hiểu đúng AI, nghề nghiệp và tin mới |
 | `lưu báo cáo vào Notion, mỗi ý một dòng và nhóm theo ngày` | Xuất nguyên tiêu đề HTML, nội dung đầy đủ và chống trùng theo ngày/kênh/nguồn |
 | `đặt lịch quét lúc 5h sáng hằng ngày và lưu Notion` | Dùng công cụ đặt lịch và Notion đã kết nối; kiểm lịch, đích lưu và kết quả đồng bộ |
 | `kiểm tra kênh @tenkenh` | Đo kênh TikTok theo tiêu chí kênh mẫu |
-| `thêm kênh TikTok …` / `thêm kênh YouTube …` / `bỏ kênh …` | Chỉnh danh sách theo dõi |
+| `quét Reddit hôm nay` / `subreddit về AI đang bàn gì` | Chỉ quét Reddit và xuất báo cáo Reddit |
+| `thêm kênh TikTok …` / `thêm kênh YouTube …` / `thêm subreddit …` / `bỏ kênh …` | Chỉnh danh sách theo dõi |
 | `viết kịch bản chủ đề … của kênh …` | Viết kịch bản đầy đủ theo giọng kênh |
 | `tôi đang ở bước nào` | Báo trạng thái và việc nên làm tiếp |
 
@@ -60,6 +62,7 @@ Danh sách mẫu đã gồm các kênh dùng trong buổi thiết lập gốc (s
 - **X**: 191 tài khoản (hãng AI, nhà sáng tạo, báo chí, công cụ công việc và học tập).
 - **TikTok**: 95 kênh; 6 nguồn đăng thưa hoặc ít bài AI trong mẫu đã chuyển sang dự bị. Kênh Việt chuyên AI: @hieuanca, @ai5phut, @deaitinh, @dangquyenhocai, @kienchoiai, @ngocthach.ai, @200lab, @caocuongvuai, @taion_aiwork, @ai.so.easy, @alan.z9, @ainativelab, @vincentvuai, @khanhvu_ai, @whatsup.ai, @duongmarketing.
 - **YouTube**: 42 kênh, bổ sung nguồn về văn phòng, học tập, sáng tạo và giải thích AI cho số đông.
+- **Reddit**: 31 subreddit, gồm tin và bàn luận chung (r/ChatGPT, r/OpenAI, r/ClaudeAI, r/singularity…), thực hành và công cụ (r/ChatGPTPro, r/ClaudeCode, r/PromptEngineering, r/LocalLLaMA…), sáng tạo (r/aivideo, r/midjourney, r/StableDiffusion) và subreddit về công việc, công nghệ chỉ lấy bài về AI (r/technology, r/Futurology, r/cscareerquestions…).
 
 - **Hãng AI**: @Anthropic, @OpenAI, @GoogleDeepMind, @Google
 - **Nhà sáng tạo AI quốc tế**: @mreflow, @aiexplained-official, @TheAIGRID, @matthew_berman, @WesRoth, @AllAboutAI, @aiadvantage, @NetworkChuck, @NateBJones, @GregIsenberg, @jeffsu, @nateherk, @LiamOttley, @danmartell, @atmoio, @iamAImaster, @MeticsMedia, @KevinStratvert, @ImanGadzhi, @parkerprompts, @nicksaraev
@@ -69,23 +72,23 @@ Hai kênh ví dụ trong hồ sơ là **Ây AI Cho Người Đi Làm** (`@ayaich
 
 ## Cách hoạt động
 
-1. **Máy thu thập và chấm điểm**: bài trong danh sách nguồn (mẫu hiện có 191 tài khoản X, 95 kênh TikTok, 42 kênh YouTube). Điểm xét quy mô, mức vượt nền của tác giả và tín hiệu tốc độ theo dữ liệu có được. **Lọc từ khóa AI** (`strict_ai`), agent vẫn kiểm lại để loại bài không trực tiếp về AI.
+1. **Máy thu thập và chấm điểm**: bài trong danh sách nguồn (mẫu hiện có 191 tài khoản X, 95 kênh TikTok, 42 kênh YouTube, 31 subreddit). Điểm xét quy mô, mức vượt nền của tác giả và tín hiệu tốc độ theo dữ liệu có được. **Lọc từ khóa AI** (`strict_ai`), agent vẫn kiểm lại để loại bài không trực tiếp về AI.
 2. **Claude làm phần chữ**: lọc ba vòng (đáng làm không, hợp kênh nào, đóng vai gì), giải thích vì sao viral bằng số liệu, viết khung kịch bản TikTok.
-3. **Ba báo cáo nền tảng** và **một báo cáo tổng hợp** (`viral.py tonghop`) chọn tối đa số ý trong `config/kenh.md`. Thiếu nguồn đạt chuẩn thì để thiếu; ý yếu cần đánh dấu theo dõi.
+3. **Bốn báo cáo nền tảng** (Reddit là tuỳ chọn) và **một báo cáo tổng hợp** (`viral.py tonghop`) chọn tối đa số ý trong `config/kenh.md`. Thiếu nguồn đạt chuẩn thì để thiếu; ý yếu cần đánh dấu theo dõi.
 
 ## Notion và lịch chạy
 
 Agent dùng bảng Notion người dùng chọn, mỗi ý/kênh/ngày một dòng, nhóm theo ngày báo cáo. Tiêu đề `title_vi` và dấu ⭐/⏳ được giữ nguyên như HTML; bên trong có tóm tắt, bằng chứng, góc kể, hook, nhịp video, caption/hashtag và phần cần kiểm. Khóa nhập giúp chạy lại không tạo bản sao; chỉ báo lưu thành công sau khi đọc lại kiểm chứng.
 
-`viral.py notion-payload --date YYYY-MM-DD --home <thư mục dữ liệu>` chuẩn bị file dòng từ bốn HTML đã hoàn tất, **chưa ghi lên Notion**. Agent dùng kết nối Notion để ghi và xác minh. Đích lưu và ID lịch nằm ở `config/notion-export.json` của từng người dùng; cấu hình mẫu để trống và chưa bật tự chạy. Xem [quy trình chi tiết](agent-tim-chu-de-viral-tiktok/references/notion-va-lich.md).
+`viral.py notion-payload --date YYYY-MM-DD --home <thư mục dữ liệu>` chuẩn bị file dòng từ các HTML đã hoàn tất, **chưa ghi lên Notion**. Agent dùng kết nối Notion để ghi và xác minh. Đích lưu và ID lịch nằm ở `config/notion-export.json` của từng người dùng; cấu hình mẫu để trống và chưa bật tự chạy. Xem [quy trình chi tiết](agent-tim-chu-de-viral-tiktok/references/notion-va-lich.md).
 
 Lịch do công cụ của ứng dụng tạo, theo giờ/múi giờ người dùng chọn (ví dụ 05:00 giờ Việt Nam). Script thu thập không tự cài bộ đặt lịch. Cập nhật skill giữ dữ liệu và lịch hiện có; `setup` không ghi đè cấu hình riêng. Nguồn mới được gộp theo yêu cầu, xem [rà nguồn](agent-tim-chu-de-viral-tiktok/references/mo-rong-nguon.md).
 
 ## Nguồn dữ liệu
 
-Mặc định dùng nguồn công khai, miễn phí, không cần đăng ký: FxTwitter cho X, trang nhúng hồ sơ công khai cho TikTok, nguồn cấp RSS công khai của kênh cho YouTube, Hacker News cho bối cảnh. Skill không vượt lớp chống bot và không dùng API nội bộ của nền tảng.
+Mặc định dùng nguồn công khai, miễn phí, không cần đăng ký: FxTwitter cho X, trang nhúng hồ sơ công khai cho TikTok, nguồn cấp RSS công khai của kênh cho YouTube, kho lưu trữ công khai Arctic Shift cho Reddit, Hacker News cho bối cảnh. Skill không vượt lớp chống bot và không dùng API nội bộ của nền tảng.
 
-Giới hạn: TikTok chỉ thấy các kênh trong danh sách theo dõi và chỉ có lượt xem; YouTube chỉ thấy 15 video mới nhất mỗi kênh và dùng phần chữ để nhận diện chủ đề. X có thể không trả kết quả tìm kiếm nên cần báo đúng phạm vi đọc được. Mức vượt nền X thường dựa trên tương tác có trọng số, khác mức vượt lượt xem TikTok/YouTube; số xem/giờ trung bình không tự chứng minh đang tăng tốc. Không đoán cảnh hay kết quả demo chưa xem. Có thể bật thêm nguồn trả phí (twitterapi.io, Apify) bằng biến môi trường, xem `agent-tim-chu-de-viral-tiktok/references/nguon-du-phong.md` (hai nguồn này chưa kiểm thử với key thật).
+Giới hạn: TikTok chỉ thấy các kênh trong danh sách theo dõi và chỉ có lượt xem; YouTube chỉ thấy 15 video mới nhất mỗi kênh và dùng phần chữ để nhận diện chủ đề. Reddit không được gọi trực tiếp (các địa chỉ không đăng nhập của Reddit đã đóng); số liệu đến từ kho lưu trữ nên chậm hơn, bài dưới 36 giờ có điểm upvote thấp hơn số thật, và Reddit không có lượt xem. X có thể không trả kết quả tìm kiếm nên cần báo đúng phạm vi đọc được. Mức vượt nền X thường dựa trên tương tác có trọng số, khác mức vượt lượt xem TikTok/YouTube; số xem/giờ trung bình không tự chứng minh đang tăng tốc. Không đoán cảnh hay kết quả demo chưa xem. Có thể bật thêm nguồn trả phí (twitterapi.io, Apify) bằng biến môi trường, xem `agent-tim-chu-de-viral-tiktok/references/nguon-du-phong.md` (hai nguồn này chưa kiểm thử với key thật).
 
 ## Cấu trúc
 
@@ -97,7 +100,7 @@ agent-tim-chu-de-viral-tiktok/
 └── agent-tim-chu-de-viral-tiktok/                          Thư mục skill (chép vào ~/.claude/skills/)
     ├── SKILL.md                       Quy trình và nguyên tắc
     ├── scripts/                       Bộ máy thu thập, chấm điểm, xuất báo cáo (Python, thư viện chuẩn)
-    │   └── platforms/{x,tiktok,youtube}/
+    │   └── platforms/{x,tiktok,youtube,reddit}/
     ├── assets/config-mau/             Hồ sơ kênh mẫu, danh sách kênh theo dõi, ngưỡng chấm điểm
     ├── assets/huong-dan.html          Tài liệu hướng dẫn có sơ đồ
     └── references/                    Thiết lập, cách đọc tín hiệu từng nền tảng, công thức điểm, ví dụ hồ sơ kênh

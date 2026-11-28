@@ -16,7 +16,12 @@ PLATFORMS = {
     "x": "X (Twitter)",
     "tiktok": "TikTok",
     "youtube": "YouTube",
+    "reddit": "Reddit",
 }
+
+# Nền tảng tuỳ chọn: nguồn của chúng là bên thứ ba, có thể vắng một ngày. Thiếu chúng thì lần quét vẫn được coi là xong
+# và báo cáo tổng hợp, Notion vẫn chạy với các nền tảng còn lại.
+OPTIONAL = {"reddit"}
 
 
 def get(name: str) -> tuple[ModuleType, ModuleType]:

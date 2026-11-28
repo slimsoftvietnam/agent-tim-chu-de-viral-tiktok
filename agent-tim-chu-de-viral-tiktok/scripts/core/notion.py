@@ -12,7 +12,8 @@ from pathlib import Path
 
 from . import store
 
-PLATFORMS = {"x": "X", "tiktok": "TikTok", "youtube": "YouTube"}
+PLATFORMS = {"x": "X", "tiktok": "TikTok", "youtube": "YouTube", "reddit": "Reddit"}
+OPTIONAL = {"reddit"}   # nền tảng tuỳ chọn: ngày nào không quét thì bỏ qua, không coi là lỗi
 PRIORITIES = {"lam-ngay": "Làm ngay", "nen-lam": "Nên làm", "theo-doi": "Theo dõi"}
 
 
@@ -25,6 +26,9 @@ def page_content(day: str, channel: str, platform: str, pick: dict, source: dict
     priority = PRIORITIES[pick["priority"]]
     lines = [f'Báo cáo <date start="{day}" /> · {channel} · {priority}.',
              f'[Bài nguồn: {source["author"]} trên {PLATFORMS[platform]}]({source["url"]})']
+    if platform == "reddit":
+        lines += [f'Lúc quét: {source.get("upvotes")} điểm upvote, {source.get("comments")} bình luận '
+                  "(số từ kho lưu trữ công khai, bài mới thường thấp hơn số thật)."]
     if pick.get("content_area"):
         lines += ["Mảng nội dung: " + pick["content_area"] + "."]
     lines += ["", "## Bài nguồn nói gì", "", pick["summary_vi"], "", "## Tín hiệu và lý do chọn", ""]
@@ -68,10 +72,14 @@ def build_payload(root: Path, day: str) -> dict:
     date_property = config.get("date_property", "Ngày báo cáo")
     group_property = config.get("group_property", "Nhóm ngày")
     key_property = config.get("dedupe_property", "Khóa nhập")
-    report_paths = {p: root / "reports" / p / f"{day}.html" for p in (*PLATFORMS, "tong-hop")}
+    # Nền tảng tuỳ chọn chỉ được tính khi ngày đó có đủ dữ liệu, phân tích và báo cáo của nó.
+    active = [p for p in PLATFORMS if p not in OPTIONAL or all(
+        f.exists() for f in (root / "data" / p / day / "candidates.json", root / "data" / p / day / "analysis.json",
+                             root / "reports" / p / f"{day}.html"))]
+    report_paths = {p: root / "reports" / p / f"{day}.html" for p in (*active, "tong-hop")}
     reports = {p: html.unescape(path.read_text(encoding="utf-8")) for p, path in report_paths.items()}
     sources, picks = {}, {}
-    for platform in PLATFORMS:
+    for platform in active:
         path = root / "data" / platform / day / "candidates.json"
         candidates = read_json(path)
         analysis = read_json(path.parent / "analysis.json")
@@ -91,6 +99,8 @@ def build_payload(root: Path, day: str) -> dict:
         name = channel["channel"]
         for rank, topic in enumerate(channel["topics"], 1):
             platform, source_id = topic["platform"], str(topic["id"])
+            if platform not in active:
+                raise ValueError("Báo cáo tổng hợp chọn một ý từ nền tảng chưa có đủ dữ liệu trong ngày: " + platform)
             source_key = (platform, source_id)
             if source_key in seen:
                 raise ValueError("Một nguồn bị chọn lặp trong báo cáo tổng hợp: " + str(source_key))
@@ -108,6 +118,7 @@ def build_payload(root: Path, day: str) -> dict:
                 "Ý tưởng": title, f"date:{date_property}:start": day,
                 f"date:{date_property}:is_datetime": 0, group_property: day,
                 "Kênh": name, "Nền tảng": PLATFORMS[platform], "Ưu tiên": PRIORITIES[pick["priority"]],
+                # Reddit không có lượt xem; cột này để trống thay vì ghi điểm upvote vào nhầm chỗ (điểm có trong nội dung trang).
                 "Lượt xem nguồn": source.get("views"), "Vượt nền (lần)": source.get("outlier_ratio"),
                 "Nguồn": source["url"], "Tác giả nguồn": source["author"], "Cần kiểm": pick["risk"],
                 "Thứ tự": rank, key_property: key,

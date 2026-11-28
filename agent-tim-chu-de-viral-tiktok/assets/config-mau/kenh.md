@@ -65,7 +65,7 @@ Mỗi ý tưởng mang một vai (trường `slot`). Cố gắng để mỗi kê
 | `slot` | Nghĩa | Lấy từ đâu |
 |---|---|---|
 | `chac-thang` | Công thức đã được chứng minh với khán giả Việt | Video kênh Việt vượt mức thường, hoặc chủ đề trùng công thức đã thắng trên chính kênh |
-| `di-truoc` | Đang thắng ở nước ngoài, kênh Việt được quét chưa ai làm | Nhà sáng tạo quốc tế, báo cáo X cùng ngày |
+| `di-truoc` | Đang thắng ở nước ngoài, kênh Việt được quét chưa ai làm | Nhà sáng tạo quốc tế, báo cáo X cùng ngày, bài nổi trên Reddit |
 | `bat-tin` | Tin hoặc xu hướng trong 48 giờ, kể theo góc của kênh | Hãng AI, báo chí, X |
 
 Khi thiếu ứng viên đạt vòng 1, lấp theo thứ tự: video trong 7 ngày → thêm một ý `chac-thang` → ứng viên điểm thấp hơn, xếp mức `theo-doi` và ghi rõ "chưa viral". Nếu vẫn thiếu, để thiếu và nói rõ. Không bịa cho đủ.

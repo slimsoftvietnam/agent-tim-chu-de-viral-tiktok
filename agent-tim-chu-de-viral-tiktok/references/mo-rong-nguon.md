@@ -23,4 +23,5 @@ Mẫu phát hành đã mở rộng tới X 191, TikTok 95, YouTube 42 tài kho�
 - X: tách số tài khoản đọc được và kết quả truy vấn. Nếu truy vấn trống, không nói đã tìm khắp X. Mức vượt nền phải đọc đúng `outlier_basis` khi có; không mặc định là lượt xem.
 - TikTok miễn phí: chỉ caption và lượt xem, không có đủ tương tác hay bằng chứng phân phối tự nhiên. Ít ứng viên 48 giờ thì mở 168 giờ trước phân tích và ghi cửa sổ. Từ khóa có thể lọt nhầm như “Ai Cập”; vẫn kiểm lại bài có trực tiếp về AI không.
 - YouTube: RSS chỉ trả một mẫu video gần nhất; dùng để lấy chủ đề, không coi là công thức TikTok đã thắng. Video đăng mới không tự chứng minh tính năng vừa ra mắt.
-- Cả ba: số tuyệt đối lớn khác vượt nền; mức xem/giờ trung bình khác tăng trưởng giữa hai lần đo; đính kèm chưa xem khác kết quả đã tự thử. Ghi rõ từng trường hợp, không bịa cảnh, lời thoại hoặc kết quả demo.
+- Reddit: dữ liệu đến từ kho lưu trữ công khai, chậm hơn Reddit; bài dưới 36 giờ có điểm thấp hơn số thật. Điểm upvote không phải lượt xem. Một bài là lời kể của một người dùng ẩn danh, chưa phải sự thật đã kiểm.
+- Mọi nền tảng: số tuyệt đối lớn khác vượt nền; mức xem/giờ trung bình khác tăng trưởng giữa hai lần đo; đính kèm chưa xem khác kết quả đã tự thử. Ghi rõ từng trường hợp, không bịa cảnh, lời thoại hoặc kết quả demo.

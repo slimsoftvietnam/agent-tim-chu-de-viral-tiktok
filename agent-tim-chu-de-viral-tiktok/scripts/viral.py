@@ -8,6 +8,7 @@
     python viral.py setup [--home THƯ_MỤC]  (tạo thư mục làm việc, chép cấu hình mẫu; không ghi đè)
     python viral.py collect x
     python viral.py collect tiktok --hours 168
+    python viral.py collect reddit                         (chủ đề đang được bàn trong các subreddit về AI)
     python viral.py render x
     python viral.py check tiktok handle1 handle2           (kiểm nhanh kênh trước khi thêm vào danh sách)
     python viral.py audit all                              (kiểm định cả danh sách, mỗi 2–4 tuần)
@@ -41,7 +42,7 @@ from core import audit, report, setup  # noqa: E402
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Săn nội dung viral về AI (X, TikTok)")
+    ap = argparse.ArgumentParser(description="Săn nội dung viral về AI (X, TikTok, YouTube, Reddit)")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("list", help="Liệt kê các nền tảng")
@@ -67,7 +68,7 @@ def main() -> int:
     t = sub.add_parser("tonghop", help="Báo cáo tổng hợp: chủ đề nên làm cho từng kênh (đọc data/tong-hop/<ngày>.json)")
     t.add_argument("--date", default="", help="Ngày YYYY-MM-DD (mặc định: file mới nhất)")
 
-    n = sub.add_parser("notion-payload", help="Chuẩn bị các dòng Notion từ bốn báo cáo đã hoàn tất; chưa ghi lên Notion")
+    n = sub.add_parser("notion-payload", help="Chuẩn bị các dòng Notion từ các báo cáo đã hoàn tất; chưa ghi lên Notion")
     n.add_argument("--date", default="", help="Ngày YYYY-MM-DD (mặc định: báo cáo tổng hợp mới nhất)")
 
     k = sub.add_parser("check", help="Kiểm nhanh vài kênh TikTok theo tiêu chí kênh mẫu")
